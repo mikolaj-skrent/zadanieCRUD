@@ -1,3 +1,7 @@
+
+<!-- funkcje znajduja sie w lini 46 i 71 -->
+
+
 <?php
 $JSONData = file_get_contents('php://input');
 header('Content-Type: application/json');
@@ -42,6 +46,7 @@ switch($data->action){
         break;
 }
 
+// FUNKCJA INSERT
 function insertUser($con, $name, $lastname, $avatar){
     $name = $con->real_escape_string($name);
     $lastname = $con->real_escape_string($lastname);
@@ -62,6 +67,7 @@ function insertUser($con, $name, $lastname, $avatar){
     }
 }
 
+//FUNKCJA UPDATE
 function updateUser($con, $id, $name, $lastname, $avatar){
     $id = (int)$id;
     $name = $con->real_escape_string($name);
